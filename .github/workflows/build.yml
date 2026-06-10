@@ -1,0 +1,26 @@
+name: Build contract-years artifact
+
+on:
+  schedule:
+    - cron: "0 2 * * *"   # daily 02:00 UTC, ahead of the app's 03:00 UTC ingestion
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: node build-contract-years.mjs contract-years.json
+      - name: Publish to the data release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view data >/dev/null 2>&1 || gh release create data --title "Data artifacts (auto-updated)" --notes "Machine-generated artifacts. contract-years.json is rebuilt daily."
+          gh release upload data contract-years.json --clobber

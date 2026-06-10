@@ -1,0 +1,13 @@
+{
+  "name": "tradden-data",
+  "version": "1.0.0",
+  "description": "Daily-built open NFL contract data artifacts (derived from nflverse/OverTheCap)",
+  "type": "module",
+  "scripts": { "build": "node build-contract-years.mjs" },
+  "dependencies": {
+    "axios": "^1.7.2",
+    "hyparquet": "^1.26.0",
+    "hyparquet-compressors": "^1.1.1"
+  },
+  "engines": { "node": ">=20" }
+}
