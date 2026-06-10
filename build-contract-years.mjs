@@ -70,6 +70,9 @@ for (const r of rows) {
     }))
     .filter((y) => y.year > 0)
     .sort((a, b) => a.year - b.year);
+  // OTC tables can append placeholder/option years with NO cap commitment (cap_number 0,
+  // e.g. Mahomes "2032-2035"). Trim them from the tail — they aren't real contract years.
+  while (years.length > 0 && years[years.length - 1].capNumber === 0) years.pop();
   if (years.length === 0) continue;
 
   const ys = parseInt(r.year_signed) || 0;
